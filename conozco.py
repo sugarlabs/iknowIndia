@@ -26,7 +26,7 @@ import os.path
 import random
 import pygame
 import time
-import imp
+import importlib.util
 import gettext
 import configparser
 from gettext import gettext as _
@@ -38,6 +38,15 @@ try:
     from gi.repository import Gtk
 except:
     gtk_present = False
+
+
+def load_source(name, path):
+    """Load a Python data file by path; imp.load_source is gone in 3.12"""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
 
 # constantes
 RADIO = 10
@@ -252,7 +261,7 @@ class Conozco():
         a_path = os.path.abspath(r_path)
         f = None
         try:
-            f = imp.load_source(self.directorio, a_path)
+            f = load_source(self.directorio, a_path)
         except:
             print(_('Cannot open %s') % self.directorio)
 
@@ -362,7 +371,7 @@ class Conozco():
                 a_path = os.path.abspath(r_path)
                 f = None
                 try:
-                    f = imp.load_source(d, a_path)
+                    f = load_source(d, a_path)
                 except:
                     print(_('Cannot open %s') % d)
 
@@ -387,7 +396,7 @@ class Conozco():
         a_path = os.path.abspath(r_path)
         f = None
         try:
-            f = imp.load_source('commons', a_path)
+            f = load_source('commons', a_path)
         except:
             print(_('Cannot open %s') % 'commons')
 
@@ -443,7 +452,7 @@ class Conozco():
         a_path = os.path.abspath(r_path)
         f = None
         try:
-            f = imp.load_source(ARCHIVONIVELES, a_path)
+            f = load_source(ARCHIVONIVELES, a_path)
         except:
             print(_('Cannot open %s') % ARCHIVONIVELES)
 
@@ -527,7 +536,7 @@ class Conozco():
         a_path = os.path.abspath(r_path)
         f = None
         try:
-            f = imp.load_source(ARCHIVOEXPLORACIONES, a_path)
+            f = load_source(ARCHIVOEXPLORACIONES, a_path)
         except:
             print(_('Cannot open %s') % ARCHIVOEXPLORACIONES)
 
